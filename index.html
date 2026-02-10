@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Connect | Multi-Barangay Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-[#F8FAFC] text-slate-600">
+
+    <nav class="bg-white border-b border-slate-100 text-slate-800 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-indigo-100 text-indigo-500 p-2 rounded-xl">
+                    <i class="fas fa-landmark fa-lg"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-800">Brgy<span class="text-indigo-400">Digital</span></span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <select id="viewFilter" onchange="updateUI()" class="bg-indigo-800 text-white text-sm border-none rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-400">
+                    <option value="All">All Barangays</option>
+                    <option value="Barangay 1">Bagong Ilog</option>
+                            <option value="Barangay 2">Bagong Katipunan</option>
+                            <option value="Barangay 3">Bambang</option>
+                            <option value="Barangay 3">Buting</option>
+                            <option value="Barangay 3">Caniogan</option>
+                            <option value="Barangay 3">Dela Paz</option>
+                            <option value="Barangay 3">Kalawaan</option>
+                            <option value="Barangay 3">Kapasigan</option>
+                            <option value="Barangay 3">Kapitolyo</option>
+                            <option value="Barangay 3">Malinao</option>
+                            <option value="Barangay 3">Manggahan</option>
+                            <option value="Barangay 3">Maybunga</option>
+                            <option value="Barangay 3">Oranbo</option>
+                            <option value="Barangay 3">Palatiw</option>
+                            <option value="Barangay 3">Pinagbuhatan</option>
+                            <option value="Barangay 3">Pineda</option>
+                            <option value="Barangay 3">Rosario</option>
+                            <option value="Barangay 3">Sagad</option>
+                            <option value="Barangay 3">San Antonio</option>
+                            <option value="Barangay 3">San Joaquin</option>
+                            <option value="Barangay 3">San Jose</option>
+                            <option value="Barangay 3">San Miguel</option>
+                            <option value="Barangay 3">San Nicolas (Poblacion)</option>
+                            <option value="Barangay 3">Santa Cruz</option>
+                            <option value="Barangay 3">Santa Lucia</option>
+                            <option value="Barangay 3">Santa Rosa</option>
+                            <option value="Barangay 3">Santo Tomas</option>
+                            <option value="Barangay 3">Santolan</option>
+                            <option value="Barangay 3">Sumilang</option>
+                            <option value="Barangay 3">Ugong </option>
+                        </select>
+                </select>
+                <button onclick="openModal()" class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-full font-bold transition-all shadow-lg">
+                    <i class="fas fa-plus mr-2"></i>New Request
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                <p class="text-slate-500 text-xs font-bold uppercase">Active Requests</p>
+                <h3 id="stat-total" class="text-3xl font-black text-indigo-700">0</h3>
+            </div>
+            </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold">
+                        <tr>
+                            <th class="p-4 text-center">ID</th>
+                            <th class="p-4">Barangay</th>
+                            <th class="p-4">Resident</th>
+                            <th class="p-4">Service</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black text-slate-800">New Application</h2>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times fa-lg"></i></button>
+                </div>
+                
+                <form id="requestForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Select Your Barangay</label>
+                        <select id="formBarangay" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="" disabled selected>Choose Barangay...</option>
+                            <option value="Barangay 1">Bagong Ilog</option>
+                            <option value="Barangay 2">Bagong Katipunan</option>
+                            <option value="Barangay 3">Bambang</option>
+                            <option value="Barangay 3">Buting</option>
+                            <option value="Barangay 3">Caniogan</option>
+                            <option value="Barangay 3">Dela Paz</option>
+                            <option value="Barangay 3">Kalawaan</option>
+                            <option value="Barangay 3">Kapasigan</option>
+                            <option value="Barangay 3">Kapitolyo</option>
+                            <option value="Barangay 3">Malinao</option>
+                            <option value="Barangay 3">Manggahan</option>
+                            <option value="Barangay 3">Maybunga</option>
+                            <option value="Barangay 3">Oranbo</option>
+                            <option value="Barangay 3">Palatiw</option>
+                            <option value="Barangay 3">Pinagbuhatan</option>
+                            <option value="Barangay 3">Pineda</option>
+                            <option value="Barangay 3">Rosario</option>
+                            <option value="Barangay 3">Sagad</option>
+                            <option value="Barangay 3">San Antonio</option>
+                            <option value="Barangay 3">San Joaquin</option>
+                            <option value="Barangay 3">San Jose</option>
+                            <option value="Barangay 3">San Miguel</option>
+                            <option value="Barangay 3">San Nicolas (Poblacion)</option>
+                            <option value="Barangay 3">Santa Cruz</option>
+                            <option value="Barangay 3">Santa Lucia</option>
+                            <option value="Barangay 3">Santa Rosa</option>
+                            <option value="Barangay 3">Santo Tomas</option>
+                            <option value="Barangay 3">Santolan</option>
+                            <option value="Barangay 3">Sumilang</option>
+                            <option value="Barangay 3">Ugong </option>
+                        </select>
+                    </div>
+
+                   <div class="space-y-4">
+    <div class="grid grid-cols-2 gap-4">
+        <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Full Name</label>
+            <input type="text" id="resName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+        </div>
+        <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Service</label>
+            <select id="resService" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                <option>Clearance</option>
+                <option>Indigency</option>
+                <option>Complaint</option>
+            </select>
+        </div>
+    </div>
+    
+    
+    <div>
+        <label class="block text-sm font-bold text-slate-700 mb-1">Purpose of Request</label>
+        <input type="text" id="resPurpose" placeholder="e.g. Job Application" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+    </div>
+</div>
+
+                    <button type="submit" class="w-full py-4 bg-indigo-700 text-white rounded-xl font-bold hover:bg-indigo-800 transition-all shadow-lg mt-4">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let requests = JSON.parse(localStorage.getItem('brgy_data')) || [];
+
+        function openModal() { document.getElementById('modalOverlay').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+        document.getElementById('requestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newEntry = {
+                id: Math.floor(1000 + Math.random() * 9000),
+                barangay: document.getElementById('formBarangay').value,
+                name: document.getElementById('resName').value,
+                service: document.getElementById('resService').value,
+                status: 'Pending'
+            };
+            requests.unshift(newEntry);
+            localStorage.setItem('brgy_data', JSON.stringify(requests));
+            updateUI();
+            closeModal();
+            e.target.reset();
+        });
+
+        function updateUI() {
+            const filterValue = document.getElementById('viewFilter').value;
+            const tableBody = document.getElementById('tableBody');
+            
+            const filteredData = filterValue === 'All' 
+                ? requests 
+                : requests.filter(r => r.barangay === filterValue);
+
+            tableBody.innerHTML = filteredData.map((req, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-4 text-center font-bold text-slate-400">#${req.id}</td>
+                    <td class="p-4 font-semibold text-indigo-600">${req.barangay}</td>
+                    <td class="p-4 font-medium">${req.name}</td>
+                    <td class="p-4 text-slate-600">${req.service}</td>
+                    <td class="p-4"><span class="px-2 py-1 rounded-md text-[10px] font-bold uppercase ${req.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${req.status}</span></td>
+                    <td class="p-4 text-right">
+                        <button onclick="markDone(${idx})" class="text-slate-300 hover:text-emerald-500"><i class="fas fa-check-circle fa-lg"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('stat-total').innerText = filteredData.length;
+        }
+
+        function markDone(idx) {
+            requests[idx].status = 'Resolved';
+            localStorage.setItem('brgy_data', JSON.stringify(requests));
+            updateUI();
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
